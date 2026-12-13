@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aira Roots</title>
+<meta name="description" content="Handmade herbal hair oil, made in small batches. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1f3d2b;--moss:#4f6b47;--mist:#e9efe3;--paper:#f7f9f4;--oil:#c98a1b;--ink:#16251c;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+#root{position:fixed;left:0;top:0;width:4px;height:100%;z-index:50}
+#root i{display:block;width:100%;height:0;background:linear-gradient(var(--moss),var(--oil));border-radius:0 0 4px 4px}
+nav{position:sticky;top:0;z-index:40;background:rgba(247,249,244,.9);backdrop-filter:blur(8px);transition:transform .35s ease,box-shadow .3s}
+nav.hide{transform:translateY(-100%)}
+nav.shadow{box-shadow:0 6px 20px -12px rgba(0,0,0,.35)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;text-decoration:none;color:var(--leaf)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem}
+nav ul a{text-decoration:none;padding:6px 0}
+nav ul a{position:relative;display:inline-block;transition:transform .15s,color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--oil);transform:scaleX(0);transition:transform .25s}
+nav ul a:hover,nav ul a.on{color:var(--oil)}
+nav ul a:hover::after,nav ul a.on::after{transform:scaleX(1)}
+nav ul a:active,.logo:active{transform:scale(.92)}
+.soc a:active{transform:scale(.85)}
+section[id],header[id]{scroll-margin-top:60px}
+.hero{background:var(--leaf);color:var(--paper);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:72vh;padding-top:40px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);margin-bottom:18px}
+.hero p{max-width:460px;opacity:.88;margin-bottom:28px;font-size:1.08rem}
+.btn{display:inline-block;background:var(--oil);color:#1b1305;border:0;border-radius:999px;padding:14px 28px;text-decoration:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;margin-left:8px}
+.shot{justify-self:center;align-self:start;max-width:320px;width:100%;aspect-ratio:400/440}
+section{padding:88px 0}
+section h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px;color:var(--leaf)}
+.lead{max-width:560px;color:#3b4a40;margin-bottom:40px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.above{transform:translateY(-26px)}
+.reveal.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;max-width:760px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.card.in:hover{transform:translateY(-4px)}
+.thumb{aspect-ratio:5/4;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block;transition:scale .5s;translate:0 var(--y,0px);scale:var(--sc,1)}
+.card:hover .thumb svg{--sc:1.06}
+.card .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.25rem}
+.card small{color:#5a6a5f;flex:1}
+.sz{align-self:flex-start;background:var(--leaf);color:#fff;font-weight:700;font-size:1.25rem;line-height:1.2;padding:4px 16px;border-radius:999px;margin:2px 0 4px;letter-spacing:.3px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;min-height:40px}
+.price{font-weight:700;font-size:1.1rem;color:var(--leaf)}
+.add{background:var(--leaf);color:#fff;border:0;border-radius:999px;padding:9px 22px;font:inherit;font-weight:500;cursor:pointer;transition:background .2s}
+.add:hover{background:var(--moss)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--moss);background:#fff;cursor:pointer;font-size:1rem;transition:background .2s,color .2s}
+.qty button:hover{background:var(--leaf);color:#fff}
+.qty b{min-width:22px;text-align:center}
+.act .qty{background:var(--mist);border-radius:999px;padding:4px 6px}
+.act .qty b{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.story{background:var(--mist)}
+.story{padding:24px 0;text-align:center}.story h2{font-size:1.2rem;margin-bottom:4px}.story .lead{font-size:.88rem;margin:0 auto 8px}.ings{font-size:.82rem;color:#3b4a40;line-height:1.7;max-width:640px;margin:0 auto}
+.herbs{display:flex;flex-wrap:wrap;gap:10px}
+.herbs span{background:#fff;border-radius:999px;padding:5px 13px;font-size:.88rem}
+.ing h3{font-size:1.05rem;margin:18px 0 8px;color:var(--moss)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
+.steps div{border-left:3px solid var(--oil);padding-left:16px}
+.steps h3{font-size:1.15rem;margin-bottom:4px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.tile{background:#fff;border:1.5px dashed var(--moss);border-radius:var(--r);padding:24px 18px;text-align:center;cursor:pointer;transition:opacity .8s ease,transform .8s ease,background .3s}
+.tile.in:hover{transform:translateY(-4px);background:var(--mist)}
+.tile svg{width:68px;height:68px;fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.3,1.6,.5,1),stroke .3s}
+.tile:hover svg,.tile.open svg{transform:rotate(-10deg) scale(1.15);stroke:var(--oil)}
+.tile .bub{transition:transform .6s}
+.tile:hover .bub,.tile.open .bub{transform:translateY(-5px)}
+.tile h3{font-size:1.2rem;margin-top:8px}
+.tile .tag{display:inline-block;background:var(--mist);border-radius:999px;font-size:.8rem;padding:2px 12px;margin-top:6px}
+.tile .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s;font-size:.92rem}
+.tile.open .more{max-height:140px;opacity:1;margin-top:12px}
+.tile .more a{display:inline-block;margin-top:6px;font-weight:700;color:var(--leaf)}
+.cta{background:var(--leaf);color:var(--paper);text-align:center}
+.cta h2{color:var(--paper)}
+.cta p{margin:0 auto 26px;max-width:480px;opacity:.88}
+footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
+#cartBtn{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--oil);color:#1b1305;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+#cartBtn.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.12)}}
+#drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(390px,100%);background:#fff;z-index:70;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px;box-shadow:-10px 0 40px rgba(0,0,0,.18)}
+#drawer.open{transform:none}
+#veil{position:fixed;inset:0;background:rgba(10,20,14,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:65}
+#veil.open{opacity:1;pointer-events:auto}
+#drawer header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#drawer h3{font-size:1.5rem}
+#close{background:none;border:0;font-size:1.8rem;cursor:pointer}
+#items{flex:1;overflow:auto}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e4eadf;gap:10px}
+.empty{color:#5a6a5f;padding:30px 0}
+#drawer input,#drawer textarea{width:100%;border:1px solid #cdd8c8;border-radius:10px;padding:10px 12px;font:inherit;margin-top:8px}
+.step{display:flex;flex-direction:column;flex:1;min-height:0}
+.step[hidden]{display:none}
+#items{min-height:80px}
+.fields{flex:1;overflow:auto;padding:0 2px 6px}
+.fields label{display:block;font-size:.85rem;margin-top:10px;color:#3b4a40}
+.fields label b{color:#a3262a}
+.fields input.bad{border-color:#a3262a;background:#fff6f6}
+#back{background:none;border:0;font:inherit;color:var(--moss);cursor:pointer;text-align:left;padding:0;margin-bottom:4px}
+.note{font-size:.85rem;color:#5a6a5f}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+#next{width:100%;margin-top:8px}
+#err{color:#a3262a;font-size:.88rem;min-height:1.3em;margin-top:6px}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:10px 0 4px}
+#send{width:100%;margin-top:8px;text-align:center}
+:focus-visible{outline:3px solid var(--oil);outline-offset:2px}
+.navr{display:flex;align-items:center;gap:22px}
+.soc{display:flex;gap:6px}
+.soc a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--leaf);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s}
+.soc a svg{width:20px;height:20px}
+.soc a:hover{transform:translateY(-3px) rotate(-8deg) scale(1.12);background:var(--mist)}
+.yt:hover{color:#e02424}.ig:hover{color:#c2308f}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:760px}
+.sc{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--r);padding:20px;text-decoration:none;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.sc.in:hover{transform:translateY(-4px)}
+.sc .ic{width:62px;height:62px;border-radius:50%;background:var(--mist);display:grid;place-items:center;color:var(--leaf);flex:none;transition:background .3s,color .3s}
+.sc .ic svg{width:30px;height:30px}
+.sc:hover .ic{color:#fff;animation:wig .6s}
+.sc.yt:hover .ic{background:#e02424}.sc.ig:hover .ic{background:linear-gradient(45deg,#f5a623,#d6249f 55%,#5b51d8)}
+.sc:hover .pl{transform:scale(1.15);transform-origin:12px 12px}
+.sc .pl,.sc .lens{transition:transform .3s}
+.sc:hover .lens{transform:scale(1.2);transform-origin:12px 12px}
+.sc small{color:#5a6a5f}
+@keyframes wig{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
+#mascot{position:fixed;left:0;top:0;z-index:45;cursor:pointer}
+#mascot .mface{width:100%;height:100%;overflow:hidden;background:#ece3c6;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);transition:transform .25s}
+#mascot:hover .mface{transform:scale(1.06)}
+#mascot svg{width:100%;height:100%;display:block}
+#bubble{position:absolute;left:0;bottom:calc(100% + 12px);width:210px;background:#fff;color:var(--leaf);padding:10px 14px;border-radius:14px;font-weight:500;font-size:.92rem;line-height:1.35;box-shadow:0 10px 26px rgba(0,0,0,.22);opacity:0;transform:translateY(8px) scale(.95);transform-origin:bottom left;pointer-events:none;transition:opacity .3s,transform .3s}
+#bubble::after{content:"";position:absolute;left:24px;top:100%;border:8px solid transparent;border-top-color:#fff}
+#mascot.talk #bubble{opacity:1;transform:none}
+#mascot.mini #bubble{bottom:auto;top:calc(100% + 10px);left:0;right:auto;transform-origin:top left}
+#mascot.mini #bubble::after{top:auto;bottom:100%;left:12px;right:auto;border-top-color:transparent;border-bottom-color:#fff}
+#mascot:not(.mini) #bubble{bottom:auto;top:12px;left:6%;right:6%;width:auto;text-align:center}
+#mascot:not(.mini) #bubble::after{display:none}
+#mascot.mini .mface{animation:ring 2.6s infinite;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,138,27,.55)}70%{box-shadow:0 0 0 8px rgba(201,138,27,0)}100%{box-shadow:0 0 0 0 rgba(201,138,27,0)}}
+.rf{background:var(--mist);padding:46px 0}
+.rfg{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:start}
+.rf h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
+.mini{font-size:.9rem;color:#3b4a40;margin-bottom:12px}
+.hint{font-size:.8rem;color:#5a6a5f;margin-top:6px;text-align:center}
+.rvbox{background:#fff;border:1px solid #d5dfcf;border-radius:var(--r);padding:12px;max-width:520px;box-shadow:0 10px 30px -18px rgba(31,61,43,.35)}
+.wheel{position:relative;perspective:800px;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grab}
+.wheel:active{cursor:grabbing}
+.wheel .rv{transition:none;position:absolute;left:11%;top:6px;width:78%;margin:0;will-change:transform,opacity;backface-visibility:hidden}
+.wheel .rv::before{content:"\201C";position:absolute;top:2px;right:14px;font-family:Fraunces,serif;font-size:2.6rem;line-height:1;color:var(--oil);opacity:.35}
+.rv.on .av{animation:bob 1.8s ease-in-out infinite}
+.rv .stars{transform-origin:left center}
+.rv.on .stars{animation:tw 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-8deg)}}
+@keyframes tw{50%{transform:scale(1.1)}}
+.wnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.wwrap{position:relative}
+.wa{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--moss);background:#fff;font-size:1.5rem;line-height:1;padding:0 0 3px;cursor:pointer;color:var(--leaf);z-index:300;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .2s,background .2s,color .2s}
+.wa.l{left:-4px}.wa.r{right:-4px}
+.wa:hover{background:var(--leaf);color:#fff}
+.wa:active{transform:scale(.85)}
+#rdots{display:flex;gap:8px;align-items:center}
+#rdots button{width:9px;height:9px;border-radius:9px;border:0;background:#c3cdbe;padding:0;cursor:pointer;transition:width .3s,background .3s}
+#rdots button.on{width:24px;background:var(--oil)}
+.rv{flex:0 0 auto;font-size:.92rem;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .3s;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.rv{background:var(--paper);box-shadow:none;border:1px solid #e1e9dc}
+.rv:hover{border-color:var(--moss)}
+.stars{color:var(--oil);letter-spacing:2px}
+.rv blockquote{flex:1;color:#2d3d33}
+.rv figcaption{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;flex:none}
+.rv small{color:#5a6a5f}
+.fbk{background:var(--mist)}
+#feedback{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+#feedback h2{margin-bottom:6px}
+#fb{display:grid;grid-template-columns:1fr;gap:10px}
+.rl{font-size:.88rem;color:#3b4a40;margin-bottom:-4px}
+#fb textarea,#fb .btn,#fb_note{grid-column:1/-1}
+#fb input,#fb textarea{width:100%;border:1px solid #cdd8c8;border-radius:10px;padding:9px 12px;font:inherit;background:var(--paper)}
+#rate{display:flex;gap:4px}
+#rate button{background:none;border:0;font-size:1.9rem;color:#c3cdbe;cursor:pointer;transition:transform .2s,color .2s;line-height:1;padding:0 2px}
+#rate button:hover{transform:scale(1.25) rotate(-8deg)}
+#rate button.on{color:var(--oil)}
+#fb_note{font-size:.9rem;color:var(--moss);min-height:1.3em}
+#fb .btn{width:100%;padding:12px 24px}
+#fb_note{margin-top:-2px}
+@media(max-width:760px){
+nav ul{gap:14px;font-size:.88rem}
+.navr{gap:10px}nav ul li:nth-child(2){display:none}.logo{font-size:1.25rem}
+.hero .wrap,.story .wrap{grid-template-columns:1fr}
+.hero .wrap{min-height:auto;padding-top:50px}
+.shot{max-width:240px;order:-1}
+section{padding:64px 0}
+}
+@media(max-width:760px){.rfg{grid-template-columns:1fr;gap:28px}.rf{padding:38px 0}}
+@media(max-width:560px){
+nav .wrap{height:56px}
+.logo{font-size:1.2rem}
+nav ul{gap:10px;font-size:.85rem}
+.navr{gap:6px}
+.soc{gap:2px}
+.soc a{width:36px;height:36px}
+.soc a svg{width:19px;height:19px}
+section{padding:42px 0}
+section h2{font-size:1.6rem}
+.lead{font-size:.95rem;margin-bottom:20px}
+.wrap{padding:0 16px}
+.hero .wrap{gap:14px;padding-top:22px;padding-bottom:34px}
+.hero .wrap>div:first-child{text-align:center}
+.hero h1{font-size:2.2rem;margin-bottom:10px}
+.hero p{font-size:1rem;margin:0 auto 18px}
+.btn{padding:13px 24px}
+.btn.ghost{margin-left:4px}
+.grid{gap:14px}
+.card{flex-direction:row}
+.thumb{flex:0 0 38%;aspect-ratio:auto;min-height:160px}
+.card .b{padding:12px 14px;gap:4px;min-width:0}
+.card h3{font-size:1.1rem}
+.card small{font-size:.82rem;line-height:1.4}
+.row{flex-wrap:wrap;gap:8px;margin-top:6px}
+.qty button{width:36px;height:36px;font-size:1.1rem}
+.add{padding:10px 24px}
+#benefits .steps{grid-template-columns:1fr 1fr;gap:16px 14px}
+#benefits .steps h3{font-size:1rem}
+#benefits .steps{margin-top:16px!important}
+.story{padding:22px 0}
+.rf{padding:34px 0}
+.g3{grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:16px 8px}
+.tile svg{width:52px;height:52px}
+.tile h3{font-size:1rem}
+.tile .tag{font-size:.72rem}
+.g2{gap:12px}
+.sc{padding:14px;gap:12px}
+.sc .ic{width:50px;height:50px}
+.sc .ic svg{width:24px;height:24px}
+footer{padding-bottom:100px}
+#cartBtn{bottom:max(14px,env(safe-area-inset-bottom));right:14px;padding:13px 20px}
+#drawer{padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+#drawer input,#drawer textarea,#fb input,#fb textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="amb" x1="0" x2="1"><stop offset="0" stop-color="#4a2606"/><stop offset=".35" stop-color="#bb7519"/><stop offset=".62" stop-color="#8a4f10"/><stop offset="1" stop-color="#3d1f05"/></linearGradient>
+<radialGradient id="aml" cx=".35" cy=".3"><stop offset="0" stop-color="#d9ea92"/><stop offset="1" stop-color="#86a645"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f0da"/><stop offset="1" stop-color="#e6d9b3"/></linearGradient>
+<g id="btl">
+<ellipse cx="200" cy="368" rx="96" ry="14" fill="#6b3f1f"/><ellipse cx="200" cy="362" rx="96" ry="14" fill="#8f5d31"/>
+<path d="M168 80V112Q125 130 125 175V345Q125 362 145 362H255Q275 362 275 345V175Q275 130 232 112V80Z" fill="url(#amb)"/>
+<path d="M137 182Q139 142 173 126V100" stroke="#fff" stroke-opacity=".3" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="164" y="38" width="72" height="46" rx="7" fill="#17120d"/>
+<path d="M176 46V78M188 46V78M200 46V78M212 46V78M224 46V78" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<rect x="138" y="190" width="124" height="130" rx="10" fill="#f6efd9" stroke="#d8c68e"/>
+<path d="M200 226V213" stroke="#2f5a34" stroke-width="2"/><ellipse cx="193" cy="211" rx="3.5" ry="8" transform="rotate(-35 193 211)" fill="#2f5a34"/><ellipse cx="207" cy="211" rx="3.5" ry="8" transform="rotate(35 207 211)" fill="#2f5a34"/><ellipse cx="200" cy="207" rx="3.5" ry="8" fill="#2f5a34"/>
+<text x="200" y="252" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="28" font-weight="600" fill="#1f3d2b" letter-spacing="1">AIRA</text>
+<text x="200" y="266" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10" fill="#1f3d2b" letter-spacing="3.5">ROOTS</text>
+<path d="M156 273H244" stroke="#1f3d2b" stroke-width=".8"/>
+<text x="200" y="286" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#1f3d2b" letter-spacing="1">HERBAL HAIR OIL</text>
+<path d="M200 314V300" stroke="#4f6b47" stroke-width="1.5"/><ellipse cx="194" cy="302" rx="3" ry="6.5" transform="rotate(-40 194 302)" fill="#6b8f5a"/><ellipse cx="206" cy="302" rx="3" ry="6.5" transform="rotate(40 206 302)" fill="#6b8f5a"/><ellipse cx="200" cy="298" rx="3" ry="6.5" fill="#6b8f5a"/>
+</g>
+<g id="hib"><g fill="#c4202b"><ellipse cy="-17" rx="13" ry="19"/><ellipse cy="-17" rx="13" ry="19" transform="rotate(72)"/><ellipse cy="-17" rx="13" ry="19" transform="rotate(144)"/><ellipse cy="-17" rx="13" ry="19" transform="rotate(216)"/><ellipse cy="-17" rx="13" ry="19" transform="rotate(288)"/></g><circle r="6" fill="#7d0f18"/><path d="M0 0Q8-14 14-26" stroke="#e8b830" stroke-width="2.5" fill="none"/><circle cx="14" cy="-26" r="2.5" fill="#e8b830"/></g>
+<g id="amla"><circle r="20" fill="url(#aml)"/><ellipse cx="-7" cy="-8" rx="6" ry="4" fill="#fff" opacity=".35"/></g>
+</defs></svg>
+<div id="root"><i></i></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Aira Roots</a>
+  <div class="navr"><ul><li><a href="#shop">Shop</a></li><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li></ul><div class="soc"><a class="yt" href="https://www.youtube.com/@lifewithaira1217" target="_blank" rel="noopener" aria-label="Aira on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2z"/><path class="pl" fill="#fff" d="M9.7 15.5v-7l6.1 3.5z"/></svg></a><a class="ig" href="https://www.instagram.com/airaroots.haircare/" target="_blank" rel="noopener" aria-label="Aira Roots on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle class="lens" cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Hair care, grown from the root.</h1>
+    <p>Herbal hair oil made by hand in small batches with ingredients you can name.</p>
+    <a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#story">Our story</a>
+  </div>
+  <div class="shot" id="slot"></div>
+</div></header>
+
+<section id="shop"><div class="wrap">
+  <h2 class="reveal">Our products</h2>
+  <p class="lead reveal">Add what you like to your basket. When you check out, your order opens in WhatsApp and we confirm it with you.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="benefits"><div class="wrap">
+  <h2 class="reveal">What it does for your hair</h2>
+  <div class="steps reveal" style="margin-top:28px">
+    <div><h3>Nourishes hair roots</h3></div>
+    <div><h3>Promotes healthy growth</h3></div>
+    <div><h3>Adds natural shine</h3></div>
+    <div><h3>Strengthens and softens</h3></div>
+  </div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap reveal">
+  <h2>Made at home, in small batches</h2>
+  <p class="lead">Every bottle is prepared by hand with simple, natural ingredients.</p>
+  <p class="ings">Coconut oil · Sesame oil · Olive oil · Castor oil · Methi seeds · Kalonji seeds · Curry leaves · Rosemary leaves · Moringa · Hibiscus · Amla · Bhringraj</p>
+</div></section>
+
+<section class="soon" id="soon"><div class="wrap">
+  <h2 class="reveal">Coming soon</h2>
+  <p class="lead reveal">We are working on more handmade care. Tap an item to hear first.</p>
+  <div class="g3">
+    <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Herbal Shampoo"><svg viewBox="0 0 64 64"><rect x="26" y="5" width="16" height="6" rx="2"/><path d="M34 11v6"/><rect x="27" y="17" width="10" height="6" rx="1"/><rect x="20" y="23" width="24" height="35" rx="7"/><path d="M26 38h12M26 46h12"/></svg><h3>Herbal Shampoo</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
+    <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Hair Mask"><svg viewBox="0 0 64 64"><rect x="12" y="14" width="40" height="11" rx="3"/><rect x="15" y="25" width="34" height="29" rx="7"/><path d="M32 46c-6-3-7-9-1-13 6 3 7 9 1 13z"/></svg><h3>Hair Mask</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
+    <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Herbal Soap"><svg viewBox="0 0 64 64"><rect x="8" y="30" width="48" height="24" rx="10"/><path d="M18 42h16"/><g class="bub"><circle cx="20" cy="19" r="5"/><circle cx="34" cy="12" r="4"/><circle cx="46" cy="20" r="6"/></g></svg><h3>Herbal Soap</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
+    <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Healthy Supplements"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="9" rx="3"/><rect x="16" y="15" width="32" height="43" rx="8"/><rect x="24" y="28" width="16" height="9" rx="4.5" transform="rotate(-35 32 32)"/><path d="M24 48h16"/></svg><h3>Healthy Supplements</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
+  </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap reveal">
+  <h2>Have a question before you order?</h2>
+  <p>Tell us about your hair and we will suggest what suits you.</p>
+  <a class="btn" id="chat" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div></section>
+
+<section class="support" id="support"><div class="wrap">
+  <h2 class="reveal">Support us</h2>
+  <p class="lead reveal">Watch how we make our oil and follow our journey. Every follow and share helps a small home business grow.</p>
+  <div class="g2">
+    <a class="sc yt reveal" href="https://www.youtube.com/@lifewithaira1217" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2z"/><path class="pl" fill="#fff" d="M9.7 15.5v-7l6.1 3.5z"/></svg></span><span><strong>Watch on YouTube</strong><br><small>@lifewithaira1217</small></span></a>
+    <a class="sc ig reveal" href="https://www.instagram.com/airaroots.haircare/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle class="lens" cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span><strong>Follow on Instagram</strong><br><small>@airaroots.haircare</small></span></a>
+  </div>
+</div></section>
+
+<section class="rf" id="reviews"><div class="wrap rfg">
+  <div class="reveal" id="feedback">
+    <h2>Send us your feedback</h2>
+    <p class="mini">We read every message. It goes to <a href="mailto:airaroots.herbal@gmail.com">airaroots.herbal@gmail.com</a></p>
+    <form id="fb" novalidate>
+      <input id="fb_name" placeholder="Your name" autocomplete="name">
+      <div class="rl">How was your experience?</div>
+      <div id="rate" role="group" aria-label="Your rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div>
+      <textarea id="fb_msg" rows="3" placeholder="Write your feedback here"></textarea>
+      <button class="btn" type="submit">Send feedback</button>
+      <p id="fb_note" role="status"></p>
+    </form>
+  </div>
+  <div class="reveal">
+    <h2>What our customers say</h2>
+    <div class="rvbox">
+      <div class="wwrap">
+        <div class="wheel" id="rv" tabindex="0" aria-roledescription="carousel" aria-label="Customer reviews. Swipe or use the arrow buttons for the next review"></div>
+        <button class="wa l" id="rprev" type="button" aria-label="Previous review">‹</button>
+        <button class="wa r" id="rnext" type="button" aria-label="Next review">›</button>
+      </div>
+      <div class="wnav"><div id="rdots"></div></div>
+      <p class="hint">Swipe or tap the arrows for the next review</p>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Aira Roots. Handmade with care.</footer>
+
+<button id="cartBtn" aria-label="Open basket">Basket (<span id="count">0</span>)</button>
+<div id="veil"></div>
+<aside id="drawer" aria-label="Basket">
+  <header><h3 id="dtitle">Your basket</h3><button id="close" aria-label="Close basket">×</button></header>
+  <div id="step1" class="step">
+    <div id="items"></div>
+    <div class="total"><span>Total</span><span class="tot">₹0</span></div>
+    <button class="btn" id="next">Continue to delivery details</button>
+  </div>
+  <div id="step2" class="step" hidden>
+    <button id="back" type="button">← Back to basket</button>
+    <p class="note">All fields are required.</p>
+    <div class="fields" id="fields"></div>
+    <p id="err" role="alert"></p>
+    <div class="total"><span>Total</span><span class="tot">₹0</span></div>
+    <a class="btn" id="send" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+</aside>
+
+<div id="mascot" role="button" tabindex="0" aria-label="Aira Roots bottle. Tap to say hello"><div class="mface"><svg viewBox="0 0 400 440" role="img" aria-label="Aira Roots herbal hair oil bottle with amla, hibiscus, seeds and curry leaves">
+<rect width="400" height="440" fill="url(#wall)"/>
+<g fill="#5c8a47" opacity=".7"><ellipse cx="350" cy="36" rx="46" ry="16" transform="rotate(35 350 36)"/><ellipse cx="385" cy="90" rx="40" ry="14" transform="rotate(80 385 90)"/><ellipse cx="318" cy="22" rx="34" ry="12" transform="rotate(10 318 22)"/><ellipse cx="372" cy="150" rx="34" ry="12" transform="rotate(60 372 150)"/></g>
+<rect y="388" width="400" height="52" fill="#dcc99b"/>
+<path d="M268 400Q325 355 392 290" stroke="#2f5a34" stroke-width="3" fill="none"/>
+<g fill="#3f7a3f"><ellipse cx="292" cy="372" rx="8" ry="17" transform="rotate(-50 292 372)"/><ellipse cx="305" cy="352" rx="8" ry="17" transform="rotate(30 305 352)"/><ellipse cx="335" cy="336" rx="8" ry="17" transform="rotate(-55 335 336)"/><ellipse cx="348" cy="314" rx="8" ry="17" transform="rotate(25 348 314)"/><ellipse cx="372" cy="300" rx="8" ry="17" transform="rotate(-60 372 300)"/></g>
+<use href="#btl"/>
+<use href="#amla" transform="translate(46 360)"/><use href="#amla" transform="translate(86 350)"/><use href="#amla" transform="translate(118 364)"/><use href="#amla" transform="translate(76 374)"/>
+<path d="M16 376H150Q146 420 83 420Q20 420 16 376Z" fill="#7a4a26"/>
+<use href="#hib" transform="translate(322 372) scale(1.1)"/>
+<path d="M200 400Q245 374 290 400Z" fill="#d9a030"/><path d="M196 400H294Q290 424 245 424Q200 424 196 400Z" fill="#8a5a30"/>
+<g fill="#16110c"><circle cx="165" cy="408" r="2.2"/><circle cx="172" cy="414" r="2.2"/><circle cx="158" cy="416" r="2.2"/><circle cx="180" cy="409" r="2.2"/></g>
+</svg></div><div id="bubble" role="status"></div></div>
+
+<script>
+/* ====== EDIT THESE ====== */
+const WHATSAPP = "917680877767"; // 91 = India country code, then the number
+const PRODUCTS = [
+  {id:1,name:"Herbal Hair Oil",size:"100 ml",desc:"Our starter bottle. A good size to try.",price:250,s:.58},
+  {id:2,name:"Herbal Hair Oil",size:"200 ml",desc:"The larger bottle for regular use.",price:500,s:.68}
+];
+const FEEDBACK_EMAIL = "airaroots.herbal@gmail.com";
+const REVIEWS = [ // replace with your customers' own words if you like
+  {name:"Rashmitha",text:"This oil worked so well for me. My hair feels softer and stronger, and the herbal smell is so natural."},
+  {name:"Vaishnavi",text:"Best results after 6 months of regular use. My hair feels thicker and has a lovely shine."},
+  {name:"Kavya",text:"I love that it is made with simple herbs like amla and curry leaves. Not sticky and it washes out easily."},
+  {name:"Anjali",text:"I ordered the 200 ml pack and I am already getting the next one. Ordering on WhatsApp was so easy."}
+];
+/* ======================== */
+const $=s=>document.querySelector(s), cart={};
+const money=n=>"₹"+n.toLocaleString("en-IN");
+
+$("#grid").innerHTML=PRODUCTS.map(p=>`
+<article class="card reveal"><div class="thumb"><svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.name} ${p.size} bottle"><rect width="300" height="240" fill="#ece3c6"/><rect y="214" width="300" height="26" fill="#dcc99b"/><use href="#amla" transform="translate(48 204) scale(.8)"/><g transform="translate(${150-200*p.s} ${228-368*p.s}) scale(${p.s})"><use href="#btl"/></g><use href="#hib" transform="translate(246 196) scale(.65)"/></svg></div>
+<div class="b"><h3>${p.name}</h3><div class="sz">${p.size}</div><small>${p.desc}</small>
+<div class="row"><span class="price">${money(p.price)}</span><div class="act" data-act="${p.id}"></div></div></div></article>`).join("");
+
+$("#rv").innerHTML=REVIEWS.map(r=>`<figure class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption><span class="av">${r.name[0]}</span><span><strong>${r.name}</strong><br><small>Aira Roots customer</small></span></figcaption></figure>`).join("");
+/* reviews wheel */
+const wheel=$("#rv"),cards=[...wheel.children],N=cards.length,dotsBox=$("#rdots");
+dotsBox.innerHTML=cards.map((_,k)=>`<button type="button" aria-label="Review ${k+1}"></button>`).join("");
+const dotEls=[...dotsBox.children];
+let pos=0,raf=0,W=300,drag=null,auto=null,vis=false;
+function draw(){
+  const cur=((Math.round(pos)%N)+N)%N;
+  cards.forEach((c,k)=>{
+    let d=k-pos;d=((d+N/2)%N+N)%N-N/2;
+    const a=d*Math.PI*2/N,cs=Math.cos(a),sn=Math.sin(a),f=(cs+1)/2;
+    c.style.transform=`translate3d(${sn*W*.36}px,0,${(cs-1)*W*.3}px) rotateY(${sn*40}deg) scale(${.82+.18*f})`;
+    c.style.opacity=.25+.75*f;
+    c.style.zIndex=Math.round(f*100);
+    c.style.pointerEvents=k===cur?"auto":"none";
+    c.classList.toggle("on",k===cur);
+  });
+  dotEls.forEach((b,k)=>b.classList.toggle("on",k===cur));
+}
+function sizeWheel(){
+  W=wheel.clientWidth||300;
+  cards.forEach(c=>c.style.height="");
+  const h=Math.max(...cards.map(c=>c.offsetHeight));
+  cards.forEach(c=>c.style.height=h+"px");
+  wheel.style.height=(h+16)+"px";
+  draw();
+}
+function spin(t){
+  cancelAnimationFrame(raf);
+  (function step(){pos+=(t-pos)*.16;if(Math.abs(t-pos)<.003){pos=t;draw();return}draw();raf=requestAnimationFrame(step)})();
+}
+const stopAuto=()=>{clearInterval(auto);auto=null};
+wheel.addEventListener("pointerdown",e=>{stopAuto();cancelAnimationFrame(raf);drag={x:e.clientX,p:pos,t:Date.now()};try{wheel.setPointerCapture(e.pointerId)}catch(_){}});
+wheel.addEventListener("pointermove",e=>{if(!drag)return;pos=drag.p-(e.clientX-drag.x)/(W*.6);draw()});
+const endDrag=e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,v=dx/(Date.now()-drag.t+1),base=Math.round(drag.p);drag=null;
+  if(Math.abs(dx)>14||(Math.abs(dx)>8&&Math.abs(v)>.25))spin(base+(dx<0?1:-1));
+  else spin(base);
+};
+wheel.addEventListener("pointerup",endDrag);wheel.addEventListener("pointercancel",endDrag);
+wheel.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stopAuto();spin(Math.round(pos)+1)}if(e.key==="ArrowLeft"){stopAuto();spin(Math.round(pos)-1)}});
+$("#rnext").onclick=()=>{stopAuto();spin(Math.round(pos)+1)};
+$("#rprev").onclick=()=>{stopAuto();spin(Math.round(pos)-1)};
+dotEls.forEach((b,k)=>b.onclick=()=>{stopAuto();const c=Math.round(pos),m=((c%N)+N)%N;let d=k-m;if(d>N/2)d-=N;if(d<-N/2)d+=N;spin(c+d)});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(wheel);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)auto=setInterval(()=>{if(vis&&!drag)spin(Math.round(pos)+1)},5000);
+sizeWheel();addEventListener("resize",sizeWheel);addEventListener("load",sizeWheel);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeWheel);
+let rating=0;const sb=[...document.querySelectorAll("#rate button")];
+sb.forEach((b,i)=>b.onclick=()=>{rating=i+1;sb.forEach((x,j)=>x.classList.toggle("on",j<rating))});
+$("#fb").onsubmit=e=>{
+  e.preventDefault();
+  const n=$("#fb_name").value.trim(),m=$("#fb_msg").value.trim();
+  if(!m){$("#fb_note").textContent="Please write your feedback first.";$("#fb_msg").focus();return}
+  const body=`Name: ${n||"-"}\nRating: ${rating?rating+" / 5":"-"}\n\nFeedback:\n${m}`;
+  location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Feedback for Aira Roots")}&body=${encodeURIComponent(body)}`;
+  $("#fb_note").textContent="Your email app should open now. Please press send to share your feedback.";
+};
+const FIELDS=[["name","Name","name"],["house","House no","address-line1"],["colony","Colony","address-line2"],["mandal","Mandal",""],["dist","District","address-level2"],["state","State","address-level1"],["pin","PIN code","postal-code"],["mobile","Mobile","tel"]];
+$("#fields").innerHTML=FIELDS.map(f=>`<label for="f_${f[0]}">${f[1]} <b>*</b></label><input id="f_${f[0]}" autocomplete="${f[2]||"off"}" ${f[0]=="pin"?'inputmode="numeric" maxlength="6"':f[0]=="mobile"?'inputmode="tel" maxlength="10"':""}>`).join("");
+const val=k=>$("#f_"+k).value.trim();
+function checkFields(){
+  let first=null,msg="";
+  FIELDS.forEach(f=>{
+    const el=$("#f_"+f[0]),v=el.value.trim();
+    let bad=!v,why=f[1]+" is required.";
+    if(v&&f[0]=="pin"&&!/^\d{6}$/.test(v)){bad=true;why="PIN code must be 6 digits."}
+    if(v&&f[0]=="mobile"&&!/^[6-9]\d{9}$/.test(v)){bad=true;why="Mobile must be a 10 digit number."}
+    el.classList.toggle("bad",bad);
+    if(bad&&!first){first=el;msg=why}
+  });
+  $("#err").textContent=msg;
+  if(first)first.focus();
+  return !first;
+}
+function go(n){$("#step1").hidden=n!=1;$("#step2").hidden=n!=2;$("#dtitle").textContent=n==1?"Your basket":"Delivery details"}
+function render(){
+  const ids=Object.keys(cart).filter(i=>cart[i]>0);
+  let total=0,count=0;
+  $("#items").innerHTML=ids.length?ids.map(i=>{
+    const p=PRODUCTS.find(x=>x.id==i);total+=p.price*cart[i];count+=cart[i];
+    return `<div class="item"><div><strong>${p.name} <span style="color:var(--oil)">${p.size}</span></strong><br><small>${money(p.price)} each</small></div>
+    <div class="qty"><button data-m="${i}" aria-label="Remove one">−</button><b>${cart[i]}</b><button data-p="${i}" aria-label="Add one">+</button></div></div>`}).join(""):
+    `<p class="empty">Your basket is empty. Add a product to start your order.</p>`;
+  $("#count").textContent=count;document.querySelectorAll(".tot").forEach(e=>e.textContent=money(total));$("#next").disabled=!ids.length;
+  PRODUCTS.forEach(p=>{
+    const q=cart[p.id]||0,a=document.querySelector(`[data-act="${p.id}"]`);
+    if(a)a.innerHTML=q>0?`<div class="qty"><button data-m="${p.id}" aria-label="Remove one">−</button><b>${q}</b><button data-p="${p.id}" aria-label="Add one">+</button></div>`:`<button class="add" data-id="${p.id}">Add</button>`;
+  });
+  const lines=ids.map((i,n)=>{const p=PRODUCTS.find(x=>x.id==i);return `${n+1}. ${p.name} (${p.size})\n    Quantity: ${cart[i]} x ${money(p.price)} = ${money(p.price*cart[i])}`});
+  const msg=`Hello Aira Roots! 🌿\nI would like to place an order.\n\n*ORDER DETAILS*\n${lines.join("\n")}\n\n*TOTAL AMOUNT: ${money(total)}*\n\n*CUSTOMER DETAILS*\nName: ${val("name")}\nMobile: ${val("mobile")}\n\n*DELIVERY ADDRESS*\nHouse no: ${val("house")}\nColony: ${val("colony")}\nMandal: ${val("mandal")}\nDistrict: ${val("dist")}\nState: ${val("state")}\nPIN code: ${val("pin")}\n\nPlease confirm my order and share the payment details. Thank you!`;
+  $("#send").href=ids.length?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`:"#";
+  $("#send").onclick=e=>{
+    if(!ids.length){e.preventDefault();$("#err").textContent="Your basket is empty. Add a product first.";return}
+    if(!checkFields())e.preventDefault();
+  };
+}
+const toggle=o=>{$("#drawer").classList.toggle("open",o);$("#veil").classList.toggle("open",o)};
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.id){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;render();const b=$("#cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+  if(t.dataset.p){cart[t.dataset.p]++;render()}
+  if(t.dataset.m){cart[t.dataset.m]--;render()}
+});
+$("#cartBtn").onclick=()=>toggle(true);$("#close").onclick=()=>toggle(false);$("#veil").onclick=()=>toggle(false);
+$("#fields").addEventListener("input",e=>{e.target.classList.remove("bad");render()});
+$("#next").onclick=()=>go(2);$("#back").onclick=()=>go(1);
+$("#chat").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Aira Roots! I have a question about your hair products.")}`;
+$("#yr").textContent=new Date().getFullYear();
+render();
+
+/* coming soon tiles */
+document.querySelectorAll(".tile").forEach(t=>{
+  t.querySelector("a").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Aira Roots! Please tell me when your "+t.dataset.n+" is ready.")}`;
+  const go=()=>{const o=t.classList.toggle("open");t.setAttribute("aria-expanded",o)};
+  t.addEventListener("click",e=>{if(!e.target.closest("a"))go()});
+  t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+});
+
+/* reveal: plays when scrolling down AND when scrolling back up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const t=e.target;
+  if(e.isIntersecting){t.classList.remove("above");t.classList.add("in")}
+  else{t.classList.remove("in");t.classList.toggle("above",e.boundingClientRect.top<0)}
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
+
+/* bottle: large in hero, shrinks to a small icon that stays on screen */
+const M=$("#mascot"),msv=M.querySelector("svg"),slot=$("#slot"),face=M.querySelector(".mface"),bub=$("#bubble");
+const MSG=["Best hair solution. Try me once! 🌿","Handmade herbal oil your roots will love.","Tap Add and order on WhatsApp!","Rooted in nature, made with care."];
+let mi=0,bt;
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+let mDone=false;
+function mascotMove(force){
+  const t=ease(Math.min(Math.max(scrollY/360,0),1));
+  if(t===1&&mDone&&!force)return;
+  mDone=t===1;
+  const r=slot.getBoundingClientRect(),S=innerWidth<560?34:40,navEl=document.querySelector("nav"),navH=navEl.offsetHeight,lg=document.querySelector(".logo").getBoundingClientRect();
+  M.style.left=lerp(r.left,lg.right+8,t)+"px";M.style.top=lerp(r.top,navEl.getBoundingClientRect().top+(navH-S)/2,t)+"px";
+  M.style.width=lerp(r.width,S,t)+"px";M.style.height=lerp(r.height,S,t)+"px";
+  face.style.borderRadius=lerp(24,S/2,t)+"px";
+  msv.setAttribute("viewBox",`${lerp(0,95,t)} ${lerp(0,40,t)} ${lerp(400,210,t)} ${lerp(440,330,t)}`);
+  M.classList.toggle("mini",t>.6);
+}
+const say=()=>{bub.textContent=MSG[mi++%MSG.length];M.classList.add("talk");clearTimeout(bt);bt=setTimeout(()=>M.classList.remove("talk"),4200)};
+M.addEventListener("click",say);
+M.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();say()}});
+addEventListener("resize",mascotMove);addEventListener("load",mascotMove);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>mascotMove(true));
+
+/* scroll-linked effects, both directions */
+const bar=$("#root i"),heroTxt=$(".hero .wrap>div"),nav=$("nav"),thumbs=[...document.querySelectorAll(".thumb svg")];
+const navLinks=[...document.querySelectorAll("nav ul a")].map(a=>[a,document.querySelector(a.getAttribute("href"))]);
+let lastY=0,tick=false;
+function onScroll(){
+  const h=document.documentElement,y=h.scrollTop,vh=innerHeight;
+  bar.style.height=(y/(h.scrollHeight-h.clientHeight)*100)+"%";
+  if(y<900){
+    const t=Math.min(y/600,1);heroTxt.style.opacity=1-t*.85;heroTxt.style.transform=`translateY(${-y*.12}px)`;
+  }
+  thumbs.forEach(t=>{
+    const r=t.parentNode.getBoundingClientRect();
+    if(r.bottom>0&&r.top<vh){const d=((r.top+r.height/2)-vh/2)/vh;t.style.setProperty("--y",(d*-18)+"px")}
+  });
+  nav.classList.toggle("shadow",y>20);
+  let cur=null;navLinks.forEach(([a,t])=>{if(t&&t.getBoundingClientRect().top<=120)cur=a});
+  navLinks.forEach(([a])=>a.classList.toggle("on",a===cur));
+  mascotMove();lastY=y;tick=false;
+}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+</script>
+</body>
+</html>
